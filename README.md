@@ -2,6 +2,8 @@
 
 Un jeu de Noël en 3D, mignon et sans publicité, à jouer dans le navigateur. Pompon, un petit renne au nez rouge, livre ses cadeaux sur des mini-planètes enneigées pour rallumer les grands sapins.
 
+**[Jouer maintenant](https://la-tournee-de-pompon.vercel.app)**
+
 ![Pompon porte deux cadeaux sur la planète Pain d'épices](docs/jeu.jpg)
 
 |                                    |                               |
