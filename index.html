@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>La tournée de Pompon</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Un jeu de Noël en 3D : aide Pompon le petit renne à livrer ses cadeaux sur des mini-planètes enneigées et à rallumer les grands sapins."
+    />
+    <meta name="theme-color" content="#23457f" />
+    <meta property="og:title" content="La tournée de Pompon" />
+    <meta
+      property="og:description"
+      content="Un jeu de Noël en 3D, mignon et gratuit, à jouer dans le navigateur."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:image" content="%SITE_URL%/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+  </head>
+  <body>
+    <canvas id="view" aria-label="Planète enneigée en 3D où Pompon livre ses cadeaux"></canvas>
+    <div id="wait" role="status">La neige tombe sur la planète…</div>
+    <noscript>Ce jeu a besoin de JavaScript pour fonctionner.</noscript>
+
+    <section id="title" hidden>
+      <h1>La tournée de Pompon</h1>
+      <p>
+        Les grands sapins se sont éteints ! Livre chaque cadeau à la bonne maison pour rallumer les petites
+        planètes avant l’aube.
+      </p>
+      <div class="row">
+        <button id="play" data-main>Jouer</button>
+        <button id="toLevels">Planètes</button>
+        <button id="endless">Nuit infinie</button>
+        <button id="toWardrobe">Garde-robe</button>
+      </div>
+      <div class="total" id="total"></div>
+    </section>
+
+    <section id="levels" class="card" hidden>
+      <h2>Choisis une planète</h2>
+      <ul id="planets"></ul>
+      <div class="row"><button data-home>Retour</button></div>
+    </section>
+
+    <section id="wardrobe" class="card" hidden>
+      <h2>Garde-robe</h2>
+      <ul id="outfits"></ul>
+      <div class="row"><button data-home data-main>C’est parfait</button></div>
+    </section>
+
+    <section id="options" class="card" hidden>
+      <h2>Options</h2>
+      <label for="calm">Mode tranquille, sans chrono <input type="checkbox" id="calm" role="switch" /></label>
+      <label for="music">Musique <input type="range" id="music" min="0" max="1" step="0.05" /></label>
+      <label for="effects">Bruitages <input type="range" id="effects" min="0" max="1" step="0.05" /></label>
+      <label for="quality"
+        >Graphismes
+        <select id="quality">
+          <option value="auto">Automatiques</option>
+          <option value="high">Beaux</option>
+          <option value="low">Légers</option>
+        </select>
+      </label>
+      <div class="row"><button id="optionsBack" data-main>Terminé</button></div>
+    </section>
+
+    <section id="pause" class="card" hidden>
+      <h2>Petite pause</h2>
+      <p id="controls"></p>
+      <div class="row">
+        <button id="resume" data-main>Reprendre</button>
+        <button id="restart">Recommencer</button>
+        <button id="toOptions">Options</button>
+        <button data-home>Accueil</button>
+      </div>
+    </section>
+
+    <section id="win" class="card" hidden>
+      <h2 id="winTitle"></h2>
+      <p id="winText"></p>
+      <ul id="goals"></ul>
+      <p id="winScore"></p>
+      <p id="winUnlock" class="unlock" hidden></p>
+      <div class="row">
+        <button id="next" data-main>Planète suivante</button>
+        <button id="again">Rejouer</button>
+        <button id="winLevels">Planètes</button>
+      </div>
+    </section>
+
+    <section id="over" class="card" hidden>
+      <h2 id="overTitle"></h2>
+      <p id="overText"></p>
+      <div class="row">
+        <button id="retry" data-main>Réessayer</button>
+        <button id="retryCalm">Sans chrono</button>
+        <button data-home>Accueil</button>
+      </div>
+    </section>
+
+    <div id="hud" hidden>
+      <div class="top">
+        <div class="tag">
+          <small>Cadeaux</small>
+          <div class="meter"><div id="bar"></div></div>
+          <span id="done"></span>
+        </div>
+        <div class="tag" id="time" role="timer"></div>
+        <div class="tag">
+          <span class="sweet"><span data-icon="star"></span><span id="sweets"></span></span
+          ><small><span id="score">0</span> pts</small>
+        </div>
+      </div>
+      <div id="say" role="status"></div>
+      <div id="hint"></div>
+      <div id="boosts"></div>
+      <div id="bag" role="img"></div>
+      <div id="stick"><i></i></div>
+      <button id="jump">Saut</button>
+    </div>
+
+    <div id="tools">
+      <button id="mute" aria-label="Couper le son" aria-pressed="false">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 9v6h4l6 5V4L7 9Z" />
+          <path
+            class="wave"
+            d="M15.5 8a5 5 0 0 1 0 8M18 5a9 9 0 0 1 0 14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <path
+            class="off"
+            d="M16 9.5l5 5m0-5-5 5"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+      <button id="pauseBtn" aria-label="Pause" hidden>
+        <svg viewBox="0 0 24 24">
+          <rect x="5" y="4" width="5" height="16" rx="2" />
+          <rect x="14" y="4" width="5" height="16" rx="2" />
+        </svg>
+      </button>
+      <button id="gear" aria-label="Options">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <path d="M4 7h9M19 7h1M4 17h1M11 17h9" />
+          <circle cx="16" cy="7" r="2.6" />
+          <circle cx="8" cy="17" r="2.6" />
+        </svg>
+      </button>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

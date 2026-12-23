@@ -1,0 +1,36 @@
+{
+  "name": "la-tournee-de-pompon",
+  "version": "2.0.0",
+  "description": "Un jeu de Noël en 3D : aide Pompon le petit renne à livrer ses cadeaux sur des mini-planètes enneigées.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "check": "prettier --check . && tsc --noEmit && vitest run"
+  },
+  "dependencies": {
+    "@fontsource/grandstander": "^5.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "glob": "15.0.10",
+    "minimatch": "11.0.22"
+  }
+}
